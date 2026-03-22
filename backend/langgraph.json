@@ -1,0 +1,9 @@
+{
+  "python_version": "3.11",
+  "graphs": {
+    "ingestion_graph": "./ingestion_graph/graph.py:graph",
+    "retrieval_graph": "./retrieval_graph/graph.py:graph"
+  },
+  "env": ".env",
+  "dependencies": ["."]
+}

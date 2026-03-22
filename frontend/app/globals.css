@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --border: 0 0% 89.8%;
+  }
+}
+
+html {
+  background: #0a0a0a !important;
+}
+
+body,
+#__next {
+  background: transparent !important;
+  margin: 0;
+  padding: 0;
+}
+.clip-hover-circle {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.group:hover .clip-hover-circle {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+}
+
+/* ── Arrow-up hover animation ── */
+@keyframes arrowUp {
+  0%   { transform: translateY(0); opacity: 1; }
+  40%  { transform: translateY(-100%); opacity: 0; }
+  41%  { transform: translateY(100%); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.group\/send:hover .arrow-up-anim,
+.group\/send:hover > .arrow-up-anim {
+  animation: arrowUp 0.45s ease forwards;
+}
+
+/* ── Typing cursor blink animation ── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-blink {
+  animation: blink 0.8s step-end infinite;
+}
+
+/* ── Grok-style moving gradient background ── */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ── Wave bounce dots for streaming indicator ── */
+@keyframes waveBounce {
+  0%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-8px); }
+}
+
+/* ── Upload toast fade in/out ── */
+@keyframes fadeInOut {
+  0%   { opacity: 0; transform: translateY(6px); }
+  15%  { opacity: 1; transform: translateY(0); }
+  85%  { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-4px); }
+}
+.animate-fadeInOut {
+  animation: fadeInOut 1.5s ease forwards;
+}
+
+/* ── Green tick scale-in ── */
+@keyframes scaleIn {
+  0%   { transform: scale(0); }
+  60%  { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+.animate-scaleIn {
+  animation: scaleIn 0.35s ease-out forwards;
+}
+
+/* ── Red X shake ── */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%  { transform: translateX(-3px); }
+  40%  { transform: translateX(3px); }
+  60%  { transform: translateX(-2px); }
+  80%  { transform: translateX(2px); }
+}
+.animate-shake {
+  animation: shake 0.4s ease-out;
+}
+
+/* ── Transparent scrollbar to match background ── */
+[data-slot="scroll-area-scrollbar"] {
+  background: transparent !important;
+}
+[data-slot="scroll-area-thumb"] {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border-radius: 9999px;
+}
+[data-slot="scroll-area-thumb"]:hover {
+  background: rgba(255, 255, 255, 0.25) !important;
+}
+
+/* ── Title slide-up animation on first query ── */
+@keyframes slideUpTitle {
+  0%   { opacity: 0; transform: translateY(40vh); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-slideUpTitle {
+  animation: slideUpTitle 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ── Float animation for landing page elements ── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
